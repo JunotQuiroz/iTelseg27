@@ -82,7 +82,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .navigation { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2.05vw, 29px); font-size: .9rem; font-weight: 650; }
 .navigation a { padding: 10px 0; white-space: nowrap; }
 .navigation a:hover { color: var(--blue); }
-.navigation .nav-featured { color: var(--blue); }
+.navigation .nav-featured { color: rgb(255, 55, 0); }
 .navigation a[aria-current="page"] { border-bottom: 2px solid var(--blue); }
 
 /* 3. Portada corporativa y distintivos AiWarden */
