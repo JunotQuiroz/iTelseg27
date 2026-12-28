@@ -1,0 +1,384 @@
+/* =====================================================
+   iTelseg — Estilos compartidos de las cinco páginas
+   HTML + CSS, sin JavaScript ni dependencias externas.
+   Las imágenes están declaradas con etiquetas img en HTML.
+   ===================================================== */
+
+/* 1. Variables y estilos generales */
+:root {
+    --navy: #102b49;
+    --text: #23364b;
+    --muted: #53677d;
+    --blue: #075eb5;
+    --blue-dark: #074b91;
+    --sky: #edf5fc;
+    --paper: #ffffff;
+    --surface: #f6f9fc;
+    --line: #dce6f0;
+    --orange: #e85816;
+    --green: #117951;
+    --radius: 16px;
+    --shadow: 0 14px 35px rgba(16, 43, 73, .075);
+    --container: 1180px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { color: var(--navy); line-height: 1.15; letter-spacing: -.025em; }
+h1 { font-size: clamp(2.4rem, 4.8vw, 4.05rem); font-weight: 760; }
+h2 { font-size: clamp(1.8rem, 3.1vw, 2.75rem); font-weight: 750; }
+h3 { font-size: 1.25rem; font-weight: 720; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+}
+.container { width: min(var(--container), calc(100% - 64px)); margin-inline: auto; }
+.section { padding-block: 78px; scroll-margin-top: 24px; }
+.skip-link { position: absolute; top: -100px; left: 16px; padding: 10px 16px; background: var(--paper); z-index: 100; }
+.skip-link:focus { top: 10px; }
+.eyebrow { color: var(--blue); font-weight: 750; font-size: .83rem; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 12px; }
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px 21px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 700;
+    text-align: center;
+    font-size: .94rem;
+    transition: background .2s, color .2s, border .2s;
+}
+.button-primary { background: var(--blue); color: #fff; }
+.button-primary:hover:not(:disabled) { background: var(--blue-dark); }
+.button-outline { border-color: #b9cce0; background: #fff; color: var(--navy); }
+.button-outline:hover { background: var(--sky); border-color: var(--blue); }
+.button-small { padding: 8px 17px; min-height: 41px; font-size: .88rem; }
+.text-link, .service-content a { color: var(--blue); font-weight: 700; font-size: .93rem; }
+.text-link:hover, .service-content a:hover { text-decoration: underline; }
+
+/* 2. Encabezado */
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.top-bar { background: var(--surface); border-bottom: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
+.top-bar-inner { min-height: 35px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.top-contact { display: flex; gap: 22px; }
+.top-contact a:hover { color: var(--blue); }
+.nav-row { display: flex; align-items: center; justify-content: space-between; min-height: 82px; gap: 25px; }
+.logo { display: inline-flex; align-items: center; flex: 0 0 auto; }
+.logo-image { display: block; width: 150px; height: 56px; object-fit: contain; object-position: center; }
+.navigation { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2.05vw, 29px); font-size: .9rem; font-weight: 650; }
+.navigation a { padding: 10px 0; white-space: nowrap; }
+.navigation a:hover { color: var(--blue); }
+.navigation .nav-featured { color: var(--blue); }
+.navigation a[aria-current="page"] { border-bottom: 2px solid var(--blue); }
+
+/* 3. Portada corporativa y distintivos AiWarden */
+.home-intro { background: #fff; padding-block: 75px; }
+.about-content h1 {
+    font-size: clamp(1.85rem, 3.1vw, 2.75rem);
+    font-weight: 750;
+    margin-bottom: 18px;
+    line-height: 1.16;
+}
+.top-announcement { color: var(--blue-dark); font-weight: 700; line-height: 1.3; }
+.exclusive {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #c9dceb;
+    border-radius: 7px;
+    color: var(--blue-dark);
+    background: #fff;
+    padding: 8px 11px;
+    font-size: .8rem;
+    font-weight: 750;
+    line-height: 1.35;
+}
+.mexico-flag { width: 23px; height: 15px; border: 1px solid #c0cbd4; border-radius: 2px; flex-shrink: 0; background: linear-gradient(to right, #07884b 0 33.33%, white 33.33% 66.67%, #ce3c45 66.67%); }
+.ai-brand-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 17px; }
+.new-solution { background: #e5f1fc; border-radius: 6px; color: var(--blue-dark); font-weight: 750; font-size: .78rem; padding: 7px 10px; line-height: 1.35; }
+.aiwarden-brand { display: inline-flex; align-items: center; gap: 10px; color: #172c44; }
+.aiwarden-icon { width: 42px; height: 42px; display: inline-block; object-fit: contain; object-position: center; flex-shrink: 0; }
+.aiwarden-wordmark {
+    font-family: Impact, Anton, "Arial Narrow", sans-serif;
+    font-size: clamp(2rem, 3.1vw, 2.6rem);
+    font-weight: 400;
+    letter-spacing: .005em;
+    color: #142b43;
+    line-height: 1.05;
+    display: inline-block;
+}
+.ai-section .aiwarden-brand { margin-bottom: 15px; }
+
+/* 4. Soluciones actuales */
+.services-section { background: var(--surface); border-block: 1px solid var(--line); }
+.section-heading { margin-bottom: 30px; max-width: 850px; }
+.section-heading-split { max-width: none; display: grid; grid-template-columns: 1.2fr .8fr; align-items: end; gap: 40px; }
+.section-heading-split > p { color: var(--muted); max-width: 53ch; }
+.service-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+.service-card { overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 0 5px 14px rgba(16,43,73,.04); display: flex; flex-direction: column; background: #fff; }
+.service-image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8.5; object-fit: cover; object-position: center; background-color: #dceaf8; }
+.service-content { display: flex; flex-direction: column; flex-grow: 1; padding: 19px 20px 21px; }
+.service-content p { color: var(--muted); font-size: .9rem; margin: 10px 0 17px; }
+.service-content a { margin-top: auto; }
+
+/* 5. AiWarden y alianzas */
+.ai-section { background: #fff; }
+
+.benefits-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.benefit { border: 1px solid var(--line); background: #fff; border-radius: var(--radius); padding: 23px 19px; }
+.benefit-symbol { display: grid; place-items: center; width: 43px; height: 43px; background: #e6f1fd; color: var(--blue); border-radius: 10px; font-size: 1.6rem; margin-bottom: 14px; font-weight: 800; line-height: 1; }
+.benefit h3 { font-size: 1.04rem; }
+.benefit p { color: var(--muted); font-size: .87rem; margin-top: 9px; }
+.integration-strip { border-block: 1px solid var(--line); margin-top: 28px; padding-block: 18px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.integration-strip > strong { color: var(--navy); font-size: .84rem; }
+.model-list { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.model-list span, .sector-list span { background: #fff; border: 1px solid var(--line); padding: 5px 10px; border-radius: 6px; color: var(--muted); font-size: .76rem; font-weight: 650; }
+.ai-bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 25px; }
+.ai-bottom p { color: var(--muted); max-width: 60ch; }
+.ai-bottom .button { flex-shrink: 0; }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 50px; }
+.about-media { position: relative; align-self: stretch; min-width: 0; min-height: 340px; overflow: hidden; background-color: var(--sky); border-radius: var(--radius); }
+.about-image { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.about-content h2 { margin-bottom: 18px; }
+.about-content p:not(.eyebrow) { margin-block: 10px; color: var(--muted); }
+.sector-list { display: flex; flex-wrap: wrap; gap: 7px; margin-block: 18px 20px; }
+.sector-list span { background: var(--surface); }
+.alliances-section { background: var(--surface); border-top: 1px solid var(--line); }
+.alliance-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.alliance-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 25px 27px; }
+.alliance-featured { border-color: #9dc1e4; box-shadow: var(--shadow); }
+.alliance-card .aiwarden-wordmark { font-size: 2rem; }
+.alliance-card .aiwarden-icon { width: 34px; height: 34px; }
+.equinix-logo { display: block; width: 150px; max-width: 100%; height: 39px; object-fit: contain; object-position: left center; }
+.alliance-tag { color: var(--blue); font-weight: 720; margin-top: 9px; font-size: .94rem; }
+.alliance-card p:not(.alliance-tag) { color: var(--muted); margin: 7px 0 11px; font-size: .92rem; }
+
+/* 6. Contacto y formulario */
+.contact-section { background: #fff; }
+.contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 65px; align-items: start; }
+.contact-copy { padding-top: 12px; }
+.contact-copy > p:not(.eyebrow) { color: var(--muted); margin-top: 18px; }
+.contact-details { display: grid; gap: 12px; margin-top: 25px; font-style: normal; }
+.contact-details a, .contact-detail { display: flex; flex-direction: column; gap: 2px; padding: 9px 0 11px; border-bottom: 1px solid var(--line); }
+.contact-details strong { font-size: .8rem; color: var(--muted); }
+.contact-details span { color: var(--text); font-weight: 700; overflow-wrap: anywhere; }
+.contact-form { padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.contact-details a span { color: var(--blue); }
+.contact-form h3 { font-size: 1.35rem; margin-bottom: 19px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.form-field { display: flex; flex-direction: column; min-width: 0; gap: 5px; }
+.full-width { grid-column: 1 / -1; }
+label { display: block; font-size: .84rem; font-weight: 700; color: var(--navy); }
+label span { color: var(--orange); }
+input, select, textarea { width: 100%; min-width: 0; min-height: 44px; background: white; color: var(--text); padding: 10px 11px; border: 1px solid #cbd8e5; border-radius: 7px; font-size: .91rem; }
+input::placeholder, textarea::placeholder { color: #718196; }
+textarea { resize: vertical; }
+.form-note { color: var(--muted); font-size: .78rem; margin: 14px 0 9px; }
+.form-submit { width: 100%; }
+
+/* 7. Pie de página */
+.site-footer { background: var(--surface); border-top: 1px solid var(--line); padding-block: 25px 12px; }
+.footer-inner { display: flex; gap: 24px; align-items: center; justify-content: space-between; padding-bottom: 23px; }
+.footer-inner p { color: var(--muted); font-size: .9rem; }
+.footer-exclusive { color: var(--blue); font-size: .83rem; display: block; margin-top: 6px; }
+.footer-links { display: flex; gap: 22px; flex-wrap: wrap; font-weight: 650; color: var(--navy); font-size: .87rem; }
+.footer-links a:hover { color: var(--blue); }
+.footer-bottom { border-top: 1px solid var(--line); padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: .76rem; }
+
+/* 8. Responsive: tablet, laptop y móvil */
+@media (max-width: 1040px) {
+    .nav-row { flex-wrap: wrap; gap: 3px 17px; padding-block: 5px 12px; }
+    .navigation { order: 3; flex-basis: 100%; flex-wrap: wrap; gap: 6px 20px; }
+
+    .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contact-grid { gap: 34px; }
+}
+@media (max-width: 768px) {
+    .container { width: calc(100% - 40px); }
+    .section { padding-block: 52px; }
+    .top-bar-inner { min-height: 30px; justify-content: center; text-align: center; }
+    .top-contact { display: none; }
+    .nav-row { min-height: initial; }
+    .navigation { font-size: .82rem; gap: 2px 18px; }
+    .navigation a { padding-block: 7px; }
+
+    .section-heading-split { grid-template-columns: 1fr; gap: 13px; }
+    .service-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
+    .service-content { padding: 15px; }
+    .ai-bottom { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 24px; }
+    .about-media { min-height: 240px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; gap: 17px; }
+}
+@media (max-width: 460px) {
+    .container { width: calc(100% - 32px); }
+    .logo-image { width: 125px; height: 48px; }
+    .nav-row { gap: 4px 10px; }
+    .navigation { gap: 1px 14px; font-size: .79rem; }
+    .nav-cta { padding-inline: 12px; }
+
+    .exclusive { font-size: .74rem; padding: 7px 9px; }
+
+    .service-grid, .benefits-grid, .alliance-grid, .form-grid { grid-template-columns: 1fr; }
+    .service-image { aspect-ratio: 16 / 8; }
+    .alliance-card { padding: 18px; }
+    .ai-bottom .button { width: 100%; }
+    .about-media { min-height: 190px; }
+    .contact-form { padding: 17px; }
+    .footer-links { gap: 12px 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
+
+/* Ajustes de la segunda maqueta */
+.home-intro .about-media { min-height: 370px; }
+.home-intro .about-content { min-width: 0; }
+.contact-form textarea { min-height: 205px; line-height: 1.55; }
+@media (max-width: 768px) {
+    .home-intro { padding-block: 44px 52px; }
+    .home-intro .about-media { min-height: 240px; }
+    .top-bar-inner { padding-block: 6px; }
+}
+@media (max-width: 460px) {
+    .home-intro .about-media { min-height: 190px; }
+    .ai-brand-row { gap: 7px; }
+    .ai-section .aiwarden-brand { margin-bottom: 10px; }
+    .aiwarden-icon { width: 36px; height: 36px; }
+    .top-announcement { font-size: .73rem; }
+}
+/* 9. Las rutas de imágenes se definen en los archivos HTML. */
+
+/* 10. Nosotros */
+.navigation a[aria-current="page"], .footer-links a[aria-current="page"] { color: var(--blue); }
+.company-intro { background: var(--paper); }
+.company-intro .about-content h1 {
+    font-size: clamp(2.1rem, 3.8vw, 3.3rem);
+}
+.company-intro .about-media { min-height: 310px; }
+.company-intro .text-link { display: inline-block; margin-top: 12px; }
+.company-principles { background: var(--surface); border-block: 1px solid var(--line); }
+.principles-grid,
+.company-evolution-grid { display: grid; gap: 20px; }
+.principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.principle-card, .evolution-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+}
+.principle-card h3, .evolution-card h3 { font-size: 1.3rem; margin-bottom: 11px; }
+.principle-card p, .evolution-card p { color: var(--muted); }
+.company-values { margin-top: 30px; }
+.company-values h3 { margin-bottom: 15px; }
+.value-list { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.value-list li {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--paper);
+    padding: 8px 13px;
+    font-size: .88rem;
+    font-weight: 650;
+    color: var(--text);
+}
+.company-partners { background: var(--paper); }
+.company-partners .section-heading { margin-bottom: 23px; }
+.company-partners .integrator-heading { margin-top: 42px; }
+.partner-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.partner-logo {
+    min-width: 0;
+    min-height: 115px;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+}
+.partner-logo img {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    height: 65px;
+    object-fit: contain;
+    color: var(--muted);
+    font-size: .87rem;
+    text-align: center;
+}
+.company-evolution { background: var(--surface); border-top: 1px solid var(--line); }
+.company-evolution-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.company-evolution .text-link { display: inline-block; margin-top: 25px; }
+
+@media (max-width: 768px) {
+    .company-intro .about-media { min-height: 240px; }
+    .company-evolution-grid { grid-template-columns: 1fr; }
+    .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .principle-card, .evolution-card { padding: 22px; }
+}
+@media (max-width: 460px) {
+    .company-intro .about-media { min-height: 190px; }
+    .principles-grid { grid-template-columns: 1fr; gap: 12px; }
+    .partner-logo { min-height: 95px; padding: 12px; }
+    .partner-logo img { height: 55px; }
+}
+
+
+/* 11. Fichas de soluciones: información detallada en lugar de imágenes repetidas */
+.company-alliance-grid { margin-bottom: 20px; }
+.solutions-intro-grid { margin-bottom: 28px; }
+.solutions-intro-grid .about-media { min-height: 270px; }
+.solutions-intro-grid .about-image { object-fit: contain; background-color: #101e31; }
+.solution-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 50px;
+    align-items: start;
+}
+.solution-overview { min-width: 0; }
+.solution-overview h2 { margin-bottom: 13px; }
+.solution-overview > p { font-size: 1rem; }
+.solution-benefit { margin-block: 24px 20px; padding: 17px 20px; background: var(--sky); border-left: 3px solid var(--blue); border-radius: 0 8px 8px 0; }
+.solution-benefit > strong { color: var(--blue-dark); font-size: .9rem; }
+.solution-benefit p:not(.eyebrow) { margin: 4px 0 0; color: var(--text); }
+.solution-scope { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 25px 28px; box-shadow: 0 8px 18px rgba(16,43,73,.04); }
+.solution-scope h3 { margin-bottom: 17px; font-size: 1.25rem; }
+.solution-scope-list { list-style: none; margin: 0; padding: 0; }
+.solution-scope-list li { display: grid; gap: 4px; padding: 13px 0; border-top: 1px solid var(--line); }
+.solution-scope-list li:first-child { border-top: 0; padding-top: 0; }
+.solution-scope-list li:last-child { padding-bottom: 0; }
+.solution-scope-list li strong { color: var(--blue-dark); font-size: .96rem; }
+.solution-scope-list li span { color: var(--muted); font-size: .9rem; }
+.form-submit { cursor: pointer; }
+@media (max-width: 768px) {
+    .solutions-intro-grid .about-media { min-height: 230px; }
+    .solution-detail-grid { grid-template-columns: 1fr; gap: 24px; }
+    .solution-scope { padding: 23px; }
+}
+@media (max-width: 460px) {
+    .solutions-intro-grid .about-media { min-height: 190px; }
+    .solution-scope { padding: 19px; }
+    .solution-overview .button { width: 100%; }
+}

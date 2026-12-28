@@ -1,0 +1,330 @@
+/* =========================================================
+   AIWarden | iTelseg
+   Estilos adicionales para aiwarden.html.
+   Cargar después de styles.css. No modifica las otras páginas.
+   Sin JavaScript ni imágenes nuevas.
+   ========================================================= */
+
+.aw-page {
+    --aw-border: #d9e4ee;
+    --aw-blue-light: #eaf4fe;
+    --aw-blue-pale: #f4f8fd;
+    --aw-red: #dc4b43;
+    --aw-soft-shadow: 0 18px 48px rgba(16, 43, 73, .09);
+}
+.aw-page .section { scroll-margin-top: 18px; }
+.aw-page .section-heading { margin-bottom: 35px; }
+.aw-page .section-heading p:not(.eyebrow) { color: var(--muted); }
+.aw-page h3 { line-height: 1.25; }
+.aw-page figure { margin: 0; }
+.aw-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.aw-note { margin-top: 16px; color: var(--muted); font-size: .84rem; line-height: 1.65; }
+
+/* 1. Portada y diagrama conceptual */
+.aw-hero {
+    background: radial-gradient(ellipse at 89% 16%, #e6f1fc 0, transparent 48%), #fff;
+    padding-block: 80px 74px;
+}
+.aw-hero-grid { display: grid; grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr); align-items: center; gap: clamp(28px, 5vw, 72px); }
+.aw-hero-copy { min-width: 0; }
+.aw-hero-partner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+    border: 1px solid #bfd6ea;
+    border-radius: 8px;
+    color: var(--blue-dark);
+    font-size: .85rem;
+    line-height: 1.35;
+    font-weight: 760;
+    background: #fff;
+    margin-bottom: 25px;
+}
+.aw-hero-copy .aiwarden-brand { display: flex; width: fit-content; margin-block: 0 20px; gap: 12px; }
+.aw-hero-copy .aiwarden-icon { width: 53px; height: 53px; }
+.aw-hero-copy .aiwarden-wordmark { font-size: clamp(2.5rem, 4.2vw, 3.65rem); }
+.aw-hero h1 {
+    font-size: clamp(2.5rem, 4.25vw, 3.7rem);
+    letter-spacing: -.045em;
+    line-height: 1.075;
+    font-weight: 770;
+    max-width: 22ch;
+}
+.aw-lead { font-size: clamp(1.04rem, 1.6vw, 1.16rem); margin-top: 23px; color: var(--muted); max-width: 58ch; }
+.aw-flow {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #cbddeb;
+    border-radius: 19px;
+    box-shadow: var(--aw-soft-shadow);
+    padding: 25px;
+    text-align: center;
+}
+.aw-flow-caption {
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--aw-border);
+    font-size: .87rem;
+    font-weight: 750;
+    color: var(--navy);
+}
+.aw-flow-inputs, .aw-flow-target { display: grid; gap: 8px; }
+.aw-flow-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.aw-flow-target { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.aw-flow-inputs > div, .aw-flow-target > div {
+    display: grid;
+    place-items: center;
+    min-height: 51px;
+    padding: 9px 4px;
+    background: var(--aw-blue-pale);
+    color: var(--navy);
+    border: 1px solid var(--aw-border);
+    border-radius: 8px;
+    font-size: .82rem;
+    line-height: 1.35;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+.aw-flow-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    padding-block: 6px 8px;
+    color: var(--muted);
+    font-size: .7rem;
+}
+.aw-flow-connector span:first-child { font-size: 1.35rem; font-weight: bold; color: var(--blue); line-height: 1; }
+.aw-flow-engine {
+    padding: 17px 14px 12px;
+    background: linear-gradient(180deg, #f8fbff, #edf5fe);
+    border: 1.5px solid #9bbdde;
+    border-radius: 12px;
+}
+.aw-engine-heading { display: flex; align-items: center; gap: 10px; justify-content: center; text-align: left; }
+.aw-engine-heading .aiwarden-icon { width: 35px; height: 35px; }
+.aw-engine-heading strong { display: block; color: var(--navy); font-size: 1.2rem; line-height: 1.1; }
+.aw-engine-heading p { font-size: .76rem; margin-top: 3px; color: var(--muted); }
+.aw-flow-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 16px; }
+.aw-status { display: inline-block; font-size: .7rem; font-weight: 750; border-radius: 5px; padding: 5px 8px; line-height: 1.25; }
+.aw-status-green { color: #0d6543; background: #dcf5e8; }
+.aw-status-blue { color: #0b5595; background: #dcecfb; }
+.aw-status-amber { color: #795005; background: #fff0c6; }
+.aw-status-red { color: #9f3431; background: #ffe4e1; }
+.aw-status-gray { color: #4a5d70; background: #e4ebf2; }
+.aw-flow-register { margin-top: 15px; border-top: 1px solid #cbddeb; padding-top: 9px; font-size: .75rem; color: var(--blue-dark); font-weight: 700; }
+.aw-flow-note { color: var(--muted); font-size: .72rem; line-height: 1.4; margin-top: 13px; }
+
+/* 2. Navegación secundaria */
+.aw-local-nav { background: #fff; border-block: 1px solid var(--aw-border); }
+.aw-local-nav > .container { display: flex; justify-content: center; gap: clamp(13px, 2.7vw, 33px); flex-wrap: wrap; padding-block: 4px; }
+.aw-local-nav a { font-weight: 700; color: var(--blue-dark); font-size: .84rem; text-align: center; padding: 12px 0; }
+.aw-local-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* 3. Retos y funcionalidades */
+.aw-risk-section { background: #fff; }
+.aw-risk-grid, .aw-features-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.aw-risk-card, .aw-feature {
+    padding: 25px;
+    min-width: 0;
+    border: 1px solid var(--aw-border);
+    border-radius: 13px;
+    background: #fff;
+}
+.aw-risk-card { border-top: 3px solid var(--aw-red); }
+.aw-risk-card h3, .aw-feature h3 { margin-bottom: 11px; font-size: 1.11rem; }
+.aw-risk-card p, .aw-feature p { color: var(--muted); font-size: .92rem; line-height: 1.6; }
+.aw-capability-section { background: var(--aw-blue-pale); border-block: 1px solid var(--aw-border); }
+.aw-feature { box-shadow: 0 4px 15px rgba(16, 43, 73, .035); }
+.aw-feature h3 { color: var(--blue-dark); }
+.aw-inline-cta {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 20px 24px;
+    background: #fff;
+    border: 1px solid #bcd5ed;
+    border-radius: 12px;
+}
+.aw-inline-cta p { font-weight: 650; color: var(--navy); }
+.aw-inline-cta .button { flex-shrink: 0; }
+
+/* 4. Ciclo de gobierno */
+.aw-work-section { background: #fff; }
+.aw-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    counter-reset: aw-step;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.aw-step { padding: 23px 20px; border: 1px solid var(--aw-border); border-radius: 13px; min-width: 0; position: relative; }
+.aw-step::before {
+    counter-increment: aw-step;
+    content: counter(aw-step);
+    display: grid;
+    place-items: center;
+    background: var(--aw-blue-light);
+    color: var(--blue-dark);
+    font-size: 1rem;
+    font-weight: 800;
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    margin-bottom: 16px;
+}
+.aw-step h3 { margin-bottom: 9px; font-size: 1.11rem; }
+.aw-step p { color: var(--muted); font-size: .9rem; }
+
+/* 5. Integraciones */
+.aw-integrations { background: var(--aw-blue-pale); border-block: 1px solid var(--aw-border); }
+.aw-integration-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.aw-integration-card { min-width: 0; padding: 23px; border: 1px solid var(--aw-border); border-radius: 13px; background: #fff; }
+.aw-integration-card h3 { font-size: 1.08rem; margin-bottom: 16px; }
+.aw-platform-list { padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+.aw-platform-list li { background: var(--surface); border: 1px solid #d5e1ec; border-radius: 6px; padding: 6px 10px; color: var(--navy); font-size: .82rem; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
+
+/* 6. Casos y auditoría */
+.aw-cases { background: #fff; }
+.aw-case-table { border: 1px solid var(--aw-border); border-radius: 14px; overflow: hidden; }
+.aw-case-head, .aw-case-row { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 30px; padding: 21px 25px; align-items: start; }
+.aw-case-head { background: #eaf3fd; color: var(--blue-dark); font-size: .85rem; font-weight: 750; padding-block: 13px; }
+.aw-case-row + .aw-case-row { border-top: 1px solid var(--aw-border); }
+.aw-case-row h3 { font-size: 1.04rem; line-height: 1.5; letter-spacing: -.015em; }
+.aw-case-row p { color: var(--muted); font-size: .92rem; }
+.aw-audit-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 36px;
+    background: var(--aw-blue-pale);
+    border: 1px solid var(--aw-border);
+    padding: 31px 28px;
+    border-radius: 14px;
+    margin-top: 27px;
+}
+.aw-audit-panel h3 { font-size: clamp(1.35rem, 2.1vw, 1.65rem); }
+.aw-audit-panel p:not(.eyebrow) { color: var(--muted); margin-top: 12px; }
+.aw-frameworks li { background: #fff; }
+
+/* 7. Canal exclusivo en México */
+.aw-mexico { background: #edf5fe; border-block: 1px solid #cbddeb; }
+.aw-mexico-grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); align-items: center; gap: clamp(26px, 4vw, 58px); }
+.aw-partner-visual {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    min-height: 255px;
+    padding: 32px 24px;
+    background: #fff;
+    border: 1px solid #c7d9ec;
+    box-shadow: var(--aw-soft-shadow);
+    border-radius: 16px;
+}
+.aw-partner-visual .logo-image { width: min(220px, 88%); height: 79px; }
+.aw-partner-divider { height: 1px; width: 78%; background: var(--aw-border); }
+.aw-partner-visual .aiwarden-icon { width: 48px; height: 48px; }
+.aw-partner-visual .aiwarden-wordmark { font-size: clamp(2rem, 3.1vw, 2.8rem); }
+.aw-mexico .aw-hero-partner { margin-bottom: 17px; }
+.aw-mexico-copy { margin-top: 17px; color: var(--muted); }
+.aw-sector-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 20px 23px; }
+.aw-sector-tags span { color: var(--blue-dark); background: #fff; border: 1px solid #c6d8eb; border-radius: 6px; font-size: .78rem; font-weight: 650; padding: 6px 9px; }
+
+/* 8. Preguntas frecuentes: acordeón nativo */
+.aw-faq { background: #fff; }
+.aw-faq-grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 52px; align-items: start; }
+.aw-faq-intro > p:not(.eyebrow) { margin-block: 16px 20px; color: var(--muted); }
+.aw-faq-list { border: 1px solid var(--aw-border); border-radius: 14px; background: #fff; }
+.aw-faq-list details + details { border-top: 1px solid var(--aw-border); }
+.aw-faq-list summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 17px 20px;
+    color: var(--navy);
+    font-weight: 720;
+    font-size: .94rem;
+    line-height: 1.45;
+    list-style: none;
+    min-height: 54px;
+}
+.aw-faq-list summary::-webkit-details-marker { display: none; }
+.aw-faq-list summary::after { content: "+"; flex-shrink: 0; color: var(--blue); font-size: 1.4rem; line-height: 1; font-weight: 500; }
+.aw-faq-list details[open] summary::after { content: "−"; }
+.aw-faq-list details[open] summary { color: var(--blue-dark); }
+.aw-faq-list details p { margin: 0 20px 19px; padding-right: 18px; color: var(--muted); font-size: .92rem; }
+.aw-faq-list summary:hover { color: var(--blue); }
+.aw-faq-list summary:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; border-radius: 5px; }
+
+/* 9. Contacto y solicitud de demostración */
+.aw-demo { border-top: 1px solid var(--aw-border); background: var(--aw-blue-pale); }
+.aw-demo-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+.aw-demo-copy > p:not(.eyebrow) { color: var(--muted); margin-top: 17px; }
+.aw-contact { margin-top: 26px; display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: .9rem; font-style: normal; overflow-wrap: anywhere; }
+.aw-contact strong { color: var(--navy); }
+.aw-contact a { color: var(--blue-dark); font-weight: 650; width: fit-content; }
+.aw-contact a:hover { text-decoration: underline; }
+.aw-demo-form { background: #fff; border-color: #cbddeb; border-radius: 16px; padding: 26px; min-width: 0; }
+.aw-demo-form textarea { width: 100%; min-width: 0; min-height: 175px; margin-top: 7px; }
+.aw-demo-form .button { width: 100%; margin-top: 15px; cursor: pointer; }
+
+/* 10. Responsive: conserva la navegación, adapta los bloques y el acordeón */
+@media (max-width: 980px) {
+    .aw-hero { padding-block: 62px; }
+    .aw-hero-grid { gap: 28px; }
+    .aw-flow { padding: 18px; }
+    .aw-hero .aw-actions { align-items: flex-start; }
+    .aw-desktop-break { display: none; }
+    .aw-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .aw-risk-grid, .aw-features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .aw-faq-grid, .aw-demo-grid { gap: 32px; }
+}
+@media (max-width: 768px) {
+    .aw-hero { padding-block: 45px; }
+    .aw-page .section-heading { margin-bottom: 24px; }
+    .aw-hero-grid, .aw-mexico-grid, .aw-faq-grid, .aw-demo-grid, .aw-audit-panel { grid-template-columns: 1fr; }
+    .aw-hero h1 { font-size: clamp(2.25rem, 6vw, 3.2rem); }
+    .aw-flow { box-shadow: 0 10px 25px rgba(16, 43, 73, .07); max-width: 620px; width: 100%; }
+    .aw-local-nav > .container { gap: 3px 19px; padding-block: 5px; }
+    .aw-local-nav a { padding: 8px 0; font-size: .79rem; }
+    .aw-integration-grid { grid-template-columns: 1fr; }
+    .aw-inline-cta { align-items: flex-start; flex-direction: column; gap: 14px; padding: 18px; }
+    .aw-case-head, .aw-case-row { gap: 18px; padding-inline: 18px; }
+    .aw-audit-panel { gap: 19px; padding: 22px; }
+    .aw-partner-visual { min-height: 210px; }
+    .aw-faq-grid, .aw-demo-grid { gap: 25px; }
+}
+@media (max-width: 480px) {
+    .aw-hero-partner { margin-bottom: 20px; padding: 9px 10px; font-size: .78rem; }
+    .aw-hero-copy .aiwarden-brand { margin-bottom: 15px; }
+    .aw-hero-copy .aiwarden-icon { width: 43px; height: 43px; }
+    .aw-hero h1 { font-size: 2.23rem; }
+    .aw-lead { margin-top: 18px; }
+    .aw-actions { align-items: stretch; flex-direction: column; }
+    .aw-actions .button { width: 100%; }
+    .aw-flow { padding: 14px 12px; }
+    .aw-flow-inputs, .aw-flow-target { gap: 5px; }
+    .aw-flow-inputs > div, .aw-flow-target > div { font-size: .73rem; padding-inline: 3px; }
+    .aw-flow-engine { padding: 13px 9px 10px; }
+    .aw-engine-heading p { font-size: .7rem; }
+    .aw-risk-grid, .aw-features-grid, .aw-steps { grid-template-columns: 1fr; gap: 12px; }
+    .aw-risk-card, .aw-feature, .aw-step, .aw-integration-card { padding: 19px; }
+    .aw-inline-cta .button { width: 100%; }
+    .aw-case-head { display: none; }
+    .aw-case-row { grid-template-columns: 1fr; gap: 8px; padding: 17px; }
+    .aw-case-row p::before { content: "Respuesta posible: "; font-weight: 720; color: var(--blue-dark); }
+    .aw-audit-panel { padding: 17px; }
+    .aw-mexico .button { width: 100%; }
+    .aw-faq-list summary { padding: 15px; }
+    .aw-faq-list details p { margin-inline: 15px; padding-right: 0; }
+    .aw-demo-form { padding: 17px; }
+}
